@@ -1,0 +1,8 @@
+name: full_screening
+modules:
+  - deepsee
+  - flair
+  - gardnet
+  - lwnet_vessel
+  - lwnet_av
+  - vessel

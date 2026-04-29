@@ -1,0 +1,63 @@
+runtime:
+  continue_on_error: true
+  language: zh-CN
+
+paths:
+  output_root: ../outputs
+
+profiles:
+  default: full_screening
+  available:
+    full_screening: profiles/full_screening.yaml
+    segmentation_only: profiles/segmentation_only.yaml
+
+modules:
+  deepsee:
+    enabled: true
+    model_dir: ../assets/models/deepsee
+    multi_core: true
+  flair:
+    enabled: true
+    model: ../assets/models/flair/flair_vision_fp16.rknn
+    text_embeddings: ../assets/models/flair/text_embeddings.npy
+    config: ../assets/models/flair/inference_config.json
+    image_size: 512
+    core: auto
+    top_k: 3
+  gardnet:
+    enabled: true
+    model_original: ../assets/models/gardnet/model_original.rknn
+    model_polar: ../assets/models/gardnet/model_polar.rknn
+    model_cropped: ../assets/models/gardnet/model_cropped.rknn
+    input_size: 256
+    weights: [2.0, 0.5, 0.5]
+    single_npu: false
+  lwnet_vessel:
+    enabled: true
+    model: ../assets/models/lwnet/wnet_drive_fp16.rknn
+    task: vessel
+    im_size: "512"
+    bin_thresh: 0.4196
+    core: -1
+  lwnet_av:
+    enabled: true
+    model: ../assets/models/lwnet/big_wnet_drive_av_fp16.rknn
+    task: av
+    im_size: "512"
+    core: -1
+  vessel:
+    enabled: true
+    model: ../assets/models/vessel/model.rknn
+    input_size: 512
+    threshold: 0.99
+    core: -1
+
+reports:
+  csv: true
+  markdown: true
+  pdf: true
+  embed_images: true
+  template: ../src/retina_suite/templates/report.md.j2
+
+logging:
+  level: INFO

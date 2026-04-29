@@ -1,0 +1,5 @@
+name: segmentation_only
+modules:
+  - lwnet_vessel
+  - lwnet_av
+  - vessel

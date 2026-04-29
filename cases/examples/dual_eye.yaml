@@ -1,0 +1,11 @@
+case_id: dual-eye-demo
+patient_id: demo-002
+eyes:
+  left:
+    fundus: ../../assets/examples/images/example_cls01.jpg
+    cropped: ../../assets/examples/images/example_cls01.jpg
+  right:
+    fundus: ../../assets/examples/images/example_cls02.jpg
+    cropped: ../../assets/examples/images/example_cls02.jpg
+metadata:
+  note: dual eye example for the self-contained full screening profile

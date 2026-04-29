@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "normal fundus",
+    "diabetic retinopathy",
+    "glaucoma",
+    "age-related macular degeneration",
+    "cataract",
+    "hypertensive retinopathy",
+    "myopia",
+    "other diseases"
+  ],
+  "caption": "A fundus photograph of [CLS]",
+  "domain_knowledge": false,
+  "logit_scale": 17.435487747192383,
+  "embedding_dim": 512,
+  "num_classes": 8
+}

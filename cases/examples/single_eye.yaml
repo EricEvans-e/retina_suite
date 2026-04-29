@@ -1,0 +1,7 @@
+case_id: single-eye-demo
+patient_id: demo-001
+eyes:
+  left:
+    fundus: ../../assets/examples/images/example_cls01.jpg
+metadata:
+  note: single eye example for the self-contained segmentation-oriented profile

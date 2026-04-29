@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retina-suite"
+version = "0.1.0"
+description = "RK3588S retinal multi-model inference suite"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+  "numpy",
+  "opencv-python",
+  "PyYAML",
+  "reportlab",
+]
+
+[project.scripts]
+retina-suite = "retina_suite.cli.main:main"
+retina-suite-gui = "retina_suite.gui.app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
